@@ -1,0 +1,11 @@
+ultralytics
+opencv-python-headless
+numpy
+pandas
+pytest
+mlflow
+dvc
+streamlit
+fastapi
+uvicorn
+pydantic
