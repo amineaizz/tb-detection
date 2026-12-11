@@ -1,10 +1,10 @@
 {
   "image": "lame01_champ003.jpg",
+  "exploitable": true,
   "boxes": [
     {"bbox": [412, 300, 38, 22], "confidence": 0.91},
     {"bbox": [820, 610, 35, 20], "confidence": 0.67}
   ],
   "count": 2,
-  "grade": "1+",
-  "alerts": ["image_floue"]
+  "alerts": []
 }

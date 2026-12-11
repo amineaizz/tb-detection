@@ -1,0 +1,7 @@
+{
+  "image": "lame01_champ007.jpg",
+  "exploitable": false,
+  "boxes": [],
+  "count": null,
+  "alerts": ["image_floue"]
+}
