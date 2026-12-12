@@ -1,0 +1,23 @@
+{
+  "conf": 0.25,
+  "overlap": 0.2,
+  "split": "test",
+  "resultats": {
+    "direct": {
+      "precision": 0.6489795918367347,
+      "rappel": 0.7699757869249395,
+      "erreur_moyenne_comptage": 2.142857142857143,
+      "tp": 954,
+      "fp": 516,
+      "fn": 285
+    },
+    "tuiles": {
+      "precision": 0.6712158808933002,
+      "rappel": 0.43664245359160614,
+      "erreur_moyenne_comptage": 3.5714285714285716,
+      "tp": 541,
+      "fp": 265,
+      "fn": 698
+    }
+  }
+}
