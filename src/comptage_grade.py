@@ -8,7 +8,9 @@ ATTENTION : verifie le bareme de grade_oms() avec la reference de ton cours.
 """
 
 SEUIL_CONFIANCE_DEFAUT = 0.25  # sera regle en T15
-CHAMPS_MIN = 20                # hypothese : en dessous -> "champs_insuffisants"
+
+# Nombre de champs exploitables requis pour conclure, selon le grade (grille OMS)
+CHAMPS_REQUIS = {"negatif": 100, "rares": 100, "1+": 100, "2+": 50, "3+": 20}
 
 
 def filtrer_boxes(boxes, seuil=SEUIL_CONFIANCE_DEFAUT):
@@ -74,11 +76,12 @@ def rapport_lame(lame, rapports_images):
     fields = len(utiles)
     total = sum(r["count"] for r in utiles)
 
-    alerts = []
-    if fields < CHAMPS_MIN:
-        alerts.append("champs_insuffisants")
-
     # Hypothese : sans aucun champ exploitable, pas de grade calculable.
     grade = grade_oms(total, fields) if fields > 0 else None
+
+    # Alerte si le nombre de champs est inferieur a celui exige pour ce grade
+    alerts = []
+    if grade is None or fields < CHAMPS_REQUIS[grade]:
+        alerts.append("champs_insuffisants")
     return {"lame": lame, "fields": fields, "total_baar": total,
             "grade": grade, "alerts": alerts}

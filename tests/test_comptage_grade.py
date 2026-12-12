@@ -1,6 +1,6 @@
 import pytest
 
-from comptage_grade import (filtrer_boxes, grade_oms, rapport_image,
+from src.comptage_grade import (filtrer_boxes, grade_oms, rapport_image,
                             rapport_lame)
 
 
@@ -104,9 +104,26 @@ def test_lame_ignore_images_rejetees():
     assert r["grade"] == "2+"
 
 
-def test_lame_champs_insuffisants():
-    r = rapport_lame("lame03", [img(f"c{i}", 0) for i in range(10)])
+def test_lame_negatif_30_champs_alerte():
+    # 30 champs sans BAAR : "negatif" exige 100 champs -> alerte
+    r = rapport_lame("lame03", [img(f"c{i}", 0) for i in range(30)])
+    assert r["grade"] == "negatif"
     assert r["alerts"] == ["champs_insuffisants"]
+
+
+def test_lame_negatif_100_champs_sans_alerte():
+    r = rapport_lame("lame03b", [img(f"c{i}", 0) for i in range(100)])
+    assert r["alerts"] == []
+
+
+def test_lame_2plus_exige_50_champs():
+    assert rapport_lame("a", [img(f"c{i}", 2) for i in range(30)])["alerts"] == ["champs_insuffisants"]
+    assert rapport_lame("b", [img(f"c{i}", 2) for i in range(50)])["alerts"] == []
+
+
+def test_lame_3plus_exige_20_champs():
+    assert rapport_lame("a", [img(f"c{i}", 11) for i in range(10)])["alerts"] == ["champs_insuffisants"]
+    assert rapport_lame("b", [img(f"c{i}", 11) for i in range(20)])["alerts"] == []
 
 
 def test_lame_sans_champ_exploitable():
