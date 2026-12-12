@@ -1,0 +1,5 @@
+outs:
+- md5: ddd91fda445fdcc8da0570ee5c798e51
+  size: 6506794
+  hash: md5
+  path: yolov8n_augment.pt
