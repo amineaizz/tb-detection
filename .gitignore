@@ -14,4 +14,6 @@ mlruns/
 !/data/processed/.gitkeep
 /models/*
 !/models/.gitkeep
+!/models/*.dvc
+!/models/.gitignore
 zn_v8_processed.zip

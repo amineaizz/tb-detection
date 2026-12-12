@@ -1,0 +1,5 @@
+outs:
+- md5: b323f441b253acddaad45e0f79cf6918
+  size: 6506602
+  hash: md5
+  path: yolov8n_baseline.pt
