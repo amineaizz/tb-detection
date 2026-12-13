@@ -1,0 +1,11 @@
+prepare:
+  source: data/raw/zn_v8_processed
+
+train:
+  model: yolov8n.pt
+  imgsz: 640
+  epochs: 1
+  batch: 16
+  seed: 42
+  patience: 15
+  device: cpu

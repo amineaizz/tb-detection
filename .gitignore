@@ -17,3 +17,4 @@ mlruns/
 !/models/*.dvc
 !/models/.gitignore
 zn_v8_processed.zip
+runs/
