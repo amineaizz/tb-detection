@@ -25,3 +25,12 @@ jobs:
 
       - name: Lancer pytest
         run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Construire les images Docker
+        run: docker compose build
