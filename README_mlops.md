@@ -1,6 +1,6 @@
 # Partie MLOps et application
 
-Ce document decrit comment le projet est organise cote MLOps : depot, environnement, suivi des experiences, tests automatiques, API et conteneurs. Les parties marquees **a completer** dependent de taches pas encore terminees.
+Ce document decrit comment le projet est organise cote MLOps : depot, environnement, suivi des experiences, tests automatiques, API et conteneurs.
 
 ## 1. Depot et organisation du travail
 
@@ -44,7 +44,7 @@ Les rapports JSON par image et par lame sont decrits dans `docs/format_json.md`,
 
 - Tests lances avec `python -m pytest -q` depuis la racine (`pytest.ini` fixe `pythonpath = . src`).
 - GitHub Actions (`.github/workflows/ci.yml`) lance pytest a chaque pull request et a chaque push vers `main`, en Python 3.12, avec les dependances de `requirements-ci.txt`.
-- **A completer (T26)** : job de build Docker dans la CI.
+- Un second job `docker` construit les deux images avec `docker compose build` (T26), pour verifier que les Dockerfiles fonctionnent.
 
 ## 6. API
 
@@ -69,7 +69,21 @@ Lancement local : `streamlit run app/app.py`.
 
 ## 9. Donnees et pipeline DVC
 
-**A completer (T04, T07, T18)** : versionnement des donnees avec DVC, pipeline `prepare`, `train`, `evaluate`, choix du remote DVC.
+- Les poids des modeles sont versionnes avec DVC : le depot contient seulement `models/*.dvc`, les fichiers `.pt` sont dans le remote DVC (dossier Dropbox partage).
+- Le remote est configure par un chemin local, different sur chaque poste. Chacun l'adapte sans modifier le depot :
+
+```
+dvc remote modify --local storage url C:/chemin/vers/Dropbox
+dvc pull models/yolov8n_baseline.pt.dvc
+```
+
+- Le pipeline `dvc.yaml` a trois etapes : `prepare` (copie le jeu de donnees dans `data/prepared`), `train` (YOLOv8n, poids dans `models/yolov8n_pipeline.pt`) et `evaluate` (metriques val/test dans `reports/pipeline_metriques.json`).
+- Les parametres (epochs, imgsz, batch, seed, patience, device) sont dans `params.yaml`. Valeur actuelle : `epochs: 1` sur CPU, pour tester le pipeline ; l'entrainement complet se fait sur Kaggle.
+- Avant de lancer, placer le jeu de donnees dans `data/raw/zn_v8_processed` (non versionne), puis :
+
+```
+dvc repro
+```
 
 ## 10. Limites connues
 
