@@ -1,0 +1,31 @@
+stages:
+  prepare:
+    cmd: python -m scripts.prepare
+    deps:
+      - scripts/prepare.py
+      - data/raw/zn_v8_processed
+    params:
+      - prepare
+    outs:
+      - data/prepared
+  train:
+    cmd: python -m scripts.train
+    deps:
+      - scripts/train.py
+      - data/prepared
+    params:
+      - train
+    outs:
+      - models/yolov8n_pipeline.pt
+  evaluate:
+    cmd: python -m scripts.evaluate
+    deps:
+      - scripts/evaluate.py
+      - data/prepared
+      - models/yolov8n_pipeline.pt
+    params:
+      - train.imgsz
+      - train.device
+    metrics:
+      - reports/pipeline_metriques.json:
+          cache: false

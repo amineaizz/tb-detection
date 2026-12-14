@@ -1,0 +1,76 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m scripts.prepare
+    deps:
+    - path: data/raw/zn_v8_processed
+      hash: md5
+      md5: ff0bf23896fa26f64ab6f9334065441a.dir
+      size: 435106864
+      nfiles: 2877
+    - path: scripts/prepare.py
+      hash: md5
+      md5: 210dde3d6a5e24797d7732ed3148ed5e
+      size: 857
+    params:
+      params.yaml:
+        prepare:
+          source: data/raw/zn_v8_processed
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: ff0bf23896fa26f64ab6f9334065441a.dir
+      size: 435106864
+      nfiles: 2877
+  train:
+    cmd: python -m scripts.train
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: 1a5fff0e8cc9bffdb844781d0c645a49.dir
+      size: 435576662
+      nfiles: 2879
+    - path: scripts/train.py
+      hash: md5
+      md5: 84d2da1b4142f67df71172ffed0f922e
+      size: 872
+    params:
+      params.yaml:
+        train:
+          model: yolov8n.pt
+          imgsz: 640
+          epochs: 1
+          batch: 16
+          seed: 42
+          patience: 15
+          device: cpu
+    outs:
+    - path: models/yolov8n_pipeline.pt
+      hash: md5
+      md5: 7e280b0aca700721c33281d15e17a770
+      size: 6500778
+  evaluate:
+    cmd: python -m scripts.evaluate
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: 51e820be70199b741452adecee4358ed.dir
+      size: 435631893
+      nfiles: 2880
+    - path: models/yolov8n_pipeline.pt
+      hash: md5
+      md5: 7e280b0aca700721c33281d15e17a770
+      size: 6500778
+    - path: scripts/evaluate.py
+      hash: md5
+      md5: a83902fef825264a9f5136719da8cb8f
+      size: 1066
+    params:
+      params.yaml:
+        train.device: cpu
+        train.imgsz: 640
+    outs:
+    - path: reports/pipeline_metriques.json
+      hash: md5
+      md5: 5e16196135bbcb5b4eefc25568afbdcf
+      size: 329
