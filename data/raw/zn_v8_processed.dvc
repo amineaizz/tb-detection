@@ -1,0 +1,6 @@
+outs:
+- md5: fcf5bf05d48227ca939523ffc04f93ee.dir
+  size: 435106866
+  nfiles: 2878
+  hash: md5
+  path: zn_v8_processed
