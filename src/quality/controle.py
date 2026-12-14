@@ -22,7 +22,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-RESOLUTION_MIN = 640        # plus petit côté, en pixels
+RESOLUTION_MIN = 640        # plus grand côté, en pixels (le jeu contient des 640 x 480)
 LUMINOSITE_MIN = 60         # moyenne du canal V (0 à 255)
 PART_SOMBRE_MAX = 0.5
 PART_SUREXPOSEE_MAX = 0.3
@@ -88,7 +88,7 @@ def controler_image(source):
 
     mesures = mesurer(image)
     alertes = []
-    if min(mesures["largeur"], mesures["hauteur"]) < RESOLUTION_MIN:
+    if max(mesures["largeur"], mesures["hauteur"]) < RESOLUTION_MIN:
         alertes.append("resolution_insuffisante")
     if mesures["luminosite"] < LUMINOSITE_MIN or mesures["part_sombre"] > PART_SOMBRE_MAX:
         alertes.append("image_sombre")
