@@ -1,0 +1,5 @@
+outs:
+- md5: 45f7d0cc70839c654e7c063b5ada41e3
+  size: 22519914
+  hash: md5
+  path: yolov8s_retenu.pt
