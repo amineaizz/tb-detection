@@ -1,0 +1,15 @@
+{
+  "split": "test",
+  "resultat": {
+    "seuil": 0.35,
+    "precision": 0.7451312447078747,
+    "rappel": 0.7102502017756255,
+    "f1": 0.7272727272727273,
+    "erreur_moyenne_comptage": 1.5238095238095237,
+    "biais_moyen": -0.3945578231292517,
+    "biais_total_relatif": -0.046811945117029866,
+    "tp": 880,
+    "fp": 301,
+    "fn": 359
+  }
+}
