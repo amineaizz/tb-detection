@@ -5,7 +5,7 @@ pandas
 pytest
 mlflow
 dvc
-streamlit
+streamlit>=1.49
 fastapi
 uvicorn
 pydantic
