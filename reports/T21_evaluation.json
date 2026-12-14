@@ -1,0 +1,894 @@
+{
+  "split": "test",
+  "seuil": 0.35,
+  "iou": 0.5,
+  "par_fond_camera": [
+    {
+      "critere": "tous",
+      "valeur": "tous",
+      "images": 147,
+      "rejetees_qc": 3,
+      "bacilles": 1239,
+      "precision": 0.752,
+      "rappel": 0.706,
+      "f1": 0.729,
+      "erreur_comptage": 1.48,
+      "biais_comptage": -0.52
+    },
+    {
+      "critere": "fond",
+      "valeur": "Yellowish",
+      "images": 70,
+      "rejetees_qc": 3,
+      "bacilles": 671,
+      "precision": 0.738,
+      "rappel": 0.706,
+      "f1": 0.722,
+      "erreur_comptage": 1.73,
+      "biais_comptage": -0.41
+    },
+    {
+      "critere": "fond",
+      "valeur": "Purplish/Pinkish",
+      "images": 57,
+      "rejetees_qc": 0,
+      "bacilles": 487,
+      "precision": 0.772,
+      "rappel": 0.708,
+      "f1": 0.739,
+      "erreur_comptage": 1.44,
+      "biais_comptage": -0.7
+    },
+    {
+      "critere": "fond",
+      "valeur": "Bluish",
+      "images": 13,
+      "rejetees_qc": 0,
+      "bacilles": 27,
+      "precision": 0.72,
+      "rappel": 0.667,
+      "f1": 0.692,
+      "erreur_comptage": 0.46,
+      "biais_comptage": -0.15
+    },
+    {
+      "critere": "fond",
+      "valeur": "Greenish",
+      "images": 7,
+      "rejetees_qc": 0,
+      "bacilles": 54,
+      "precision": 0.776,
+      "rappel": 0.704,
+      "f1": 0.738,
+      "erreur_comptage": 1.29,
+      "biais_comptage": -0.71
+    },
+    {
+      "critere": "camera",
+      "valeur": "Hayear",
+      "images": 74,
+      "rejetees_qc": 2,
+      "bacilles": 641,
+      "precision": 0.743,
+      "rappel": 0.716,
+      "f1": 0.729,
+      "erreur_comptage": 1.55,
+      "biais_comptage": -0.31
+    },
+    {
+      "critere": "camera",
+      "valeur": "Optilab",
+      "images": 73,
+      "rejetees_qc": 1,
+      "bacilles": 598,
+      "precision": 0.763,
+      "rappel": 0.696,
+      "f1": 0.728,
+      "erreur_comptage": 1.41,
+      "biais_comptage": -0.73
+    }
+  ],
+  "grades": {
+    "lames": 60,
+    "accord": 60,
+    "par_type": {
+      "2+": {
+        "lames": 20,
+        "accord": 20,
+        "ecart_baar_relatif": -0.026
+      },
+      "3+": {
+        "lames": 20,
+        "accord": 20,
+        "ecart_baar_relatif": -0.096
+      },
+      "mixte": {
+        "lames": 20,
+        "accord": 20,
+        "ecart_baar_relatif": -0.071
+      }
+    },
+    "confusion": [
+      {
+        "reference": "2+",
+        "predit": "2+",
+        "lames": 40
+      },
+      {
+        "reference": "3+",
+        "predit": "3+",
+        "lames": 20
+      }
+    ],
+    "details": [
+      {
+        "lame": "3plus_01",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 19,
+        "baar_reference": 298,
+        "baar_predits": 261,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "3plus_02",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 324,
+        "baar_predits": 301,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_03",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 19,
+        "baar_reference": 331,
+        "baar_predits": 299,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "3plus_04",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 333,
+        "baar_predits": 305,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_05",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 352,
+        "baar_predits": 329,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_06",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 308,
+        "baar_predits": 299,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_07",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 19,
+        "baar_reference": 324,
+        "baar_predits": 280,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "3plus_08",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 19,
+        "baar_reference": 325,
+        "baar_predits": 279,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "3plus_09",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 333,
+        "baar_predits": 293,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_10",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 325,
+        "baar_predits": 284,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_11",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 335,
+        "baar_predits": 295,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_12",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 305,
+        "baar_predits": 285,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_13",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 19,
+        "baar_reference": 312,
+        "baar_predits": 283,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "3plus_14",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 310,
+        "baar_predits": 297,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_15",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 19,
+        "baar_reference": 338,
+        "baar_predits": 312,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "3plus_16",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 353,
+        "baar_predits": 331,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_17",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 19,
+        "baar_reference": 291,
+        "baar_predits": 261,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "3plus_18",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 335,
+        "baar_predits": 306,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "3plus_19",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 19,
+        "baar_reference": 273,
+        "baar_predits": 230,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "3plus_20",
+        "type": "3+",
+        "champs": 20,
+        "champs_exploitables": 20,
+        "baar_reference": 324,
+        "baar_predits": 288,
+        "grade_reference": "3+",
+        "grade_predit": "3+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "2plus_01",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 232,
+        "baar_predits": 231,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_02",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 50,
+        "baar_reference": 258,
+        "baar_predits": 250,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "2plus_03",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 249,
+        "baar_predits": 247,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_04",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 50,
+        "baar_reference": 290,
+        "baar_predits": 281,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "2plus_05",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 231,
+        "baar_predits": 227,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_06",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 48,
+        "baar_reference": 243,
+        "baar_predits": 226,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_07",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 48,
+        "baar_reference": 259,
+        "baar_predits": 256,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_08",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 245,
+        "baar_predits": 238,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_09",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 247,
+        "baar_predits": 236,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_10",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 50,
+        "baar_reference": 261,
+        "baar_predits": 265,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "2plus_11",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 244,
+        "baar_predits": 232,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_12",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 257,
+        "baar_predits": 242,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_13",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 48,
+        "baar_reference": 253,
+        "baar_predits": 245,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_14",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 241,
+        "baar_predits": 236,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_15",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 50,
+        "baar_reference": 232,
+        "baar_predits": 223,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "2plus_16",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 257,
+        "baar_predits": 258,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_17",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 239,
+        "baar_predits": 237,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_18",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 261,
+        "baar_predits": 256,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_19",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 241,
+        "baar_predits": 238,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "2plus_20",
+        "type": "2+",
+        "champs": 50,
+        "champs_exploitables": 49,
+        "baar_reference": 248,
+        "baar_predits": 233,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": [
+          "champs_insuffisants"
+        ]
+      },
+      {
+        "lame": "mixte_01",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 847,
+        "baar_predits": 788,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_02",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 97,
+        "baar_reference": 802,
+        "baar_predits": 731,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_03",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 847,
+        "baar_predits": 781,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_04",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 782,
+        "baar_predits": 741,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_05",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 863,
+        "baar_predits": 782,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_06",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 873,
+        "baar_predits": 809,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_07",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 934,
+        "baar_predits": 842,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_08",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 877,
+        "baar_predits": 813,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_09",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 99,
+        "baar_reference": 872,
+        "baar_predits": 832,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_10",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 855,
+        "baar_predits": 801,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_11",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 813,
+        "baar_predits": 739,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_12",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 864,
+        "baar_predits": 799,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_13",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 872,
+        "baar_predits": 819,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_14",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 897,
+        "baar_predits": 830,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_15",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 97,
+        "baar_reference": 767,
+        "baar_predits": 694,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_16",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 97,
+        "baar_reference": 817,
+        "baar_predits": 769,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_17",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 100,
+        "baar_reference": 870,
+        "baar_predits": 829,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_18",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 100,
+        "baar_reference": 832,
+        "baar_predits": 789,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_19",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 99,
+        "baar_reference": 837,
+        "baar_predits": 795,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      },
+      {
+        "lame": "mixte_20",
+        "type": "mixte",
+        "champs": 100,
+        "champs_exploitables": 98,
+        "baar_reference": 805,
+        "baar_predits": 741,
+        "grade_reference": "2+",
+        "grade_predit": "2+",
+        "accord": true,
+        "alerts": []
+      }
+    ]
+  }
+}
