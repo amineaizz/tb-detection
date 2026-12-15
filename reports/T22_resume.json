@@ -1,0 +1,17 @@
+{
+  "split": "test",
+  "seuil": 0.35,
+  "images": 147,
+  "faux_positifs": {
+    "localisation": 110,
+    "fond": 180,
+    "doublon": 11
+  },
+  "faux_negatifs": {
+    "sous_seuil": 284,
+    "localisation": 66,
+    "non_detecte": 9
+  },
+  "confiance_mediane_tp": 0.621256411075592,
+  "confiance_mediane_fp": 0.4852352440357208
+}
