@@ -1,2 +1,5 @@
 streamlit>=1.49
 pillow
+numpy
+opencv-python-headless
+ultralytics
