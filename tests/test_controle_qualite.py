@@ -69,6 +69,13 @@ def test_image_trop_petite_rejetee():
     resultat = controler_image(frottis(largeur=600, hauteur=400))
     assert resultat["exploitable"] is False
     assert resultat["alerts"] == ["resolution_insuffisante"]
+    
+
+def test_image_640x480_acceptee():
+    # Même format que sputum_test_0039, 0058 et 0131, présent aussi dans le train
+    resultat = controler_image(frottis(largeur=640, hauteur=480))
+    assert resultat["exploitable"] is True
+    assert "resolution_insuffisante" not in resultat["alerts"]
 
 
 def test_image_floue_reste_exploitable():
