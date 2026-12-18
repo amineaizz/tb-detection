@@ -27,7 +27,7 @@ stages:
     deps:
     - path: data/prepared
       hash: md5
-      md5: 1a5fff0e8cc9bffdb844781d0c645a49.dir
+      md5: 3ef49227639ddec87954162e7a4212d8.dir
       size: 435576662
       nfiles: 2879
     - path: scripts/train.py
@@ -47,19 +47,19 @@ stages:
     outs:
     - path: models/yolov8n_pipeline.pt
       hash: md5
-      md5: 7e280b0aca700721c33281d15e17a770
+      md5: a142d53357bee4f2685ebdf772b216c1
       size: 6500778
   evaluate:
     cmd: python -m scripts.evaluate
     deps:
     - path: data/prepared
       hash: md5
-      md5: 51e820be70199b741452adecee4358ed.dir
+      md5: e9d57b0553679d601aff9b7e02f54314.dir
       size: 435631893
       nfiles: 2880
     - path: models/yolov8n_pipeline.pt
       hash: md5
-      md5: 7e280b0aca700721c33281d15e17a770
+      md5: 4eafa322f1a480914965902c75a69e58
       size: 6500778
     - path: scripts/evaluate.py
       hash: md5
