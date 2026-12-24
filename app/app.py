@@ -142,6 +142,21 @@ def page_connexion() -> None:
                 st.error("Nom d'utilisateur ou mot de passe incorrect.")
 
 
+MLFLOW_URL = os.environ.get("MLFLOW_URL", "https://dbc-ccb1d1cb-68d3.cloud.databricks.com")
+
+
+def niveau_fiabilite(confiances: list) -> tuple:
+    """Traduit la confiance moyenne du modèle en un niveau lisible : (texte, couleur, phrase)."""
+    if not confiances:
+        return "Aucune détection", "#64748B", "Le modèle n'a repéré aucun bacille sur cette image."
+    moyenne = sum(confiances) / len(confiances)
+    if moyenne >= 0.7:
+        return "Élevée", "#16A34A", "Le modèle est très sûr de ses détections."
+    if moyenne >= 0.5:
+        return "Moyenne", "#F59E0B", "Détections plausibles : une vérification visuelle est conseillée."
+    return "Faible", "#DC2626", "Le modèle hésite : à faire confirmer par un biologiste."
+
+
 def afficher_barre_laterale() -> None:
     with st.sidebar:
         st.write(f"👤 Connecté : **{st.session_state.get('utilisateur', '')}**")
@@ -152,6 +167,7 @@ def afficher_barre_laterale() -> None:
         st.header("À propos")
         st.write("Modèle : **YOLOv8s** (modèle retenu)")
         st.write("Seuil de confiance : **0,35**")
+        st.link_button("📊 Suivi des expériences (MLflow)", MLFLOW_URL, width="stretch")
         st.divider()
         st.subheader("Échelle OMS (UICTMR)")
         st.markdown(
@@ -218,15 +234,27 @@ def page_image(predict) -> None:
         st.info("Charge une image pour afficher son rapport.")
         return
 
-    dossier = Path(tempfile.mkdtemp())
-    try:
-        chemin = sauver_fichiers([fichier], dossier)[0]
-        rapport = analyser_image(chemin, predict)
-        rapport["image"] = fichier.name
-        image = Image.open(chemin)
-        image.load()
-    finally:
-        shutil.rmtree(dossier, ignore_errors=True)
+    cle = f"{fichier.name}_{fichier.size}"
+    image = Image.open(io.BytesIO(fichier.getvalue()))
+    image.load()
+    if st.session_state.get("image_analysee") != cle:
+        col_apercu, _ = st.columns([2, 3])
+        with col_apercu:
+            st.image(image, caption="Aperçu de l'image chargée", width="stretch")
+        if not st.button("🔍 Analyser l'image", key="analyser_image"):
+            return
+        with st.spinner("Analyse en cours : détection des bacilles…"):
+            dossier = Path(tempfile.mkdtemp())
+            try:
+                chemin = sauver_fichiers([fichier], dossier)[0]
+                rapport = analyser_image(chemin, predict)
+                rapport["image"] = fichier.name
+            finally:
+                shutil.rmtree(dossier, ignore_errors=True)
+        st.session_state["image_analysee"] = cle
+        st.session_state["image_rapport"] = rapport
+        st.rerun()
+    rapport = st.session_state["image_rapport"]
 
     annotee = dessiner_boites(image, rapport["boxes"])
     col_img, col_rapport = st.columns([3, 2], gap="large")
@@ -240,9 +268,11 @@ def page_image(predict) -> None:
         st.subheader("Rapport de l'image")
         if rapport["exploitable"]:
             st.metric("BAAR détectés", rapport["count"])
-            if rapport["boxes"]:
-                confiances = [b["confidence"] for b in rapport["boxes"]]
-                st.metric("Confiance moyenne", f"{sum(confiances) / len(confiances):.2f}")
+            texte, couleur, phrase = niveau_fiabilite([b["confidence"] for b in rapport["boxes"]])
+            st.markdown('<div class="etiquette">Fiabilité de la détection</div>', unsafe_allow_html=True)
+            st.markdown(f'<span class="grade" style="background:{couleur};font-size:1.5rem">{texte}</span>',
+                        unsafe_allow_html=True)
+            st.caption(phrase)
         else:
             st.error("Image non exploitable : elle ne compte pas dans le grade.")
         afficher_alertes(rapport["alerts"])
@@ -254,7 +284,7 @@ def page_image(predict) -> None:
                 pd.DataFrame(
                     [{"n°": i, "x_centre": b["bbox"][0], "y_centre": b["bbox"][1],
                       "largeur": b["bbox"][2], "hauteur": b["bbox"][3],
-                      "confiance": b["confidence"]}
+                      "fiabilité (%)": round(b["confidence"] * 100)}
                      for i, b in enumerate(rapport["boxes"], start=1)]
                 ),
                 hide_index=True, width="stretch",
